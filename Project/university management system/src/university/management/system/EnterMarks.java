@@ -128,11 +128,13 @@ public class EnterMarks extends JFrame implements ActionListener {
         if (e.getSource() == submit){
             try {
                 Conn c = new Conn();
-                String Q1 = "insert into subject values('"+choicerollno.getSelectedItem()+"', '"+comboBox.getSelectedItem()+"','"+sub1.getText()+"','"+sub2.getText()+"', '"+sub3.getText()+"', '"+sub4.getText()+"', '"+sub5.getText()+"')";
-                String Q2 = "insert into marks values('"+choicerollno.getSelectedItem()+"', '"+comboBox.getSelectedItem()+"','"+mrk1.getText()+"','"+mrk2.getText()+"', '"+mrk3.getText()+"', '"+mrk4.getText()+"', '"+mrk5.getText()+"')";
+                String Q1 = "insert into subject values(?, ?,?,?, ?, ?, ?)";
+                Object[] Q1Params = new Object[]{choicerollno.getSelectedItem(), comboBox.getSelectedItem(), sub1.getText(), sub2.getText(), sub3.getText(), sub4.getText(), sub5.getText()};
+                String Q2 = "insert into marks values(?, ?,?,?, ?, ?, ?)";
+                Object[] Q2Params = new Object[]{choicerollno.getSelectedItem(), comboBox.getSelectedItem(), mrk1.getText(), mrk2.getText(), mrk3.getText(), mrk4.getText(), mrk5.getText()};
 
-                c.statement.executeUpdate(Q1);
-                c.statement.executeUpdate(Q2);
+                c.update(Q1, Q1Params);
+                c.update(Q2, Q2Params);
                 JOptionPane.showMessageDialog(null,"Marks Inserted Sucessfully");
                 setVisible(false);
 

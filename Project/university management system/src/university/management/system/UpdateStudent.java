@@ -154,8 +154,9 @@ public class UpdateStudent extends JFrame implements ActionListener {
 
         try{
             Conn c = new Conn();
-            String query = "select * from student where rollno = '"+cEMPID.getSelectedItem()+"'";
-            ResultSet resultSet = c.statement.executeQuery(query);
+            String query = "select * from student where rollno = ?";
+                Object[] queryParams = new Object[]{cEMPID.getSelectedItem()};
+            ResultSet resultSet = c.query(query, queryParams);
             while (resultSet.next()){
                 textName.setText(resultSet.getString("name"));
                 textfather.setText(resultSet.getString("fname"));
@@ -180,8 +181,9 @@ public class UpdateStudent extends JFrame implements ActionListener {
             public void itemStateChanged(ItemEvent e) {
                 try {
                     Conn c = new Conn();
-                    String query = "select * from student where rollno = '"+cEMPID.getSelectedItem()+"'";
-                    ResultSet resultSet = c.statement.executeQuery(query);
+                    String query = "select * from student where rollno = ?";
+                Object[] queryParams = new Object[]{cEMPID.getSelectedItem()};
+                    ResultSet resultSet = c.query(query, queryParams);
                     while (resultSet.next()) {
                         textName.setText(resultSet.getString("name"));
                         textfather.setText(resultSet.getString("fname"));
@@ -235,9 +237,10 @@ public class UpdateStudent extends JFrame implements ActionListener {
             String branch = textbranch.getText();
 
             try {
-                String Q = "update student set address = '"+address+"', phone = '"+phone+"', email = '"+email+"', course = '"+course+"', branch = '"+branch+"' where rollno = '"+empid+"'";
+                String Q = "update student set address = ?, phone = ?, email = ?, course = ?, branch = ? where rollno = ?";
+                Object[] QParams = new Object[]{address, phone, email, course, branch, empid};
                 Conn c = new Conn();
-                c.statement.executeUpdate(Q);
+                c.update(Q, QParams);
 
                 JOptionPane.showMessageDialog(null, "Details Updated");
                 setVisible(false);

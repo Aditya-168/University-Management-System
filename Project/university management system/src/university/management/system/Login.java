@@ -70,10 +70,11 @@ public class Login extends JFrame implements ActionListener {
             String username = textFieldName.getText();
             String password = passwordField.getText();
 
-            String query = "select * from login where username='"+username+"' and password = '"+password+"'";
+            String query = "select * from login where username=? and password = SHA2(?,256)";
+                Object[] queryParams = new Object[]{username, password};
             try {
                 Conn c = new Conn();
-                ResultSet resultSet = c.statement.executeQuery(query);
+                ResultSet resultSet = c.query(query, queryParams);
                 if (resultSet.next()){
                     setVisible(false);
                     new main_class();

@@ -178,9 +178,10 @@ public class AddFaculty extends JFrame implements ActionListener {
             String course = (String) courseBox.getSelectedItem();
             String department = (String) departmentBox.getSelectedItem();
             try{
-                String q = "insert into teacher values('"+name+"', '"+fname+"','"+empid+"','"+dob+"','"+address+"','"+phone+"','"+email+"','"+x+"','"+xii+"','"+aadhar+"','"+course+"','"+department+"')";
+                String q = "insert into teacher values(?, ?,?,?,?,?,?,?,?,?,?,?)";
+                Object[] qParams = new Object[]{name, fname, empid, dob, address, phone, email, x, xii, aadhar, course, department};
                 Conn c =new Conn();
-                c.statement.executeUpdate(q);
+                c.update(q, qParams);
                 JOptionPane.showMessageDialog(null,"Details Inserted");
                 setVisible(false);
             }catch (Exception E){

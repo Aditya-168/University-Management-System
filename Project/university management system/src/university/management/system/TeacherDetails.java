@@ -83,10 +83,11 @@ public class TeacherDetails extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == search){
-            String q = "select * from teacher where empId = '"+choice.getSelectedItem()+"'";
+            String q = "select * from teacher where empId = ?";
+                Object[] qParams = new Object[]{choice.getSelectedItem()};
             try {
                 Conn c = new Conn();
-                ResultSet resultSet = c.statement.executeQuery(q);
+                ResultSet resultSet = c.query(q, qParams);
                 table.setModel(DbUtils.resultSetToTableModel(resultSet));
             }catch (Exception E){
                 E.printStackTrace();

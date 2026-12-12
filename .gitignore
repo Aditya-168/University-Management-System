@@ -1,0 +1,8 @@
+# Generated Java files and local configuration
+*.class
+**/out/
+**/target/
+.idea/
+.env
+.env.*
+*.log

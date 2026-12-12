@@ -66,23 +66,19 @@ public class Marks extends JFrame implements ActionListener {
         try {
             Conn c = new Conn();
 
-            ResultSet rs1 = c.statement.executeQuery("select * from subject where rollno = '"+rollno+"'");
-            while(rs1.next()) {
-                sub1.setText(rs1.getString("subj1"));
-                sub2.setText(rs1.getString("subj2"));
-                sub3.setText(rs1.getString("subj3"));
-                sub4.setText(rs1.getString("subj4"));
-                sub5.setText(rs1.getString("subj5"));
-            }
-
-            ResultSet rs2 = c.statement.executeQuery("select * from marks where rollno = '"+rollno+"'");
-            while(rs2.next()) {
-                sub1.setText(sub1.getText() + "------------" + rs2.getString("mrk1"));
-                sub2.setText(sub2.getText() + "------------" + rs2.getString("mrk2"));
-                sub3.setText(sub3.getText() + "------------" + rs2.getString("mrk3"));
-                sub4.setText(sub4.getText() + "------------" + rs2.getString("mrk4"));
-                sub5.setText(sub5.getText() + "------------" + rs2.getString("mrk5"));
-                lblsemester.setText("Semester " + rs2.getString("semester"));
+            // Display the latest recorded semester, joining on both keys.
+            try (ResultSet rs = c.query(
+                    "SELECT s.subj1,s.subj2,s.subj3,s.subj4,s.subj5,m.mrk1,m.mrk2,m.mrk3,m.mrk4,m.mrk5,m.semester "
+                    + "FROM subject s JOIN marks m ON s.rollno=m.rollno AND s.semester=m.semester "
+                    + "WHERE s.rollno=? ORDER BY m.semester DESC LIMIT 1", rollno)) {
+                if (rs.next()) {
+                    sub1.setText(rs.getString("subj1") + " - " + rs.getString("mrk1"));
+                    sub2.setText(rs.getString("subj2") + " - " + rs.getString("mrk2"));
+                    sub3.setText(rs.getString("subj3") + " - " + rs.getString("mrk3"));
+                    sub4.setText(rs.getString("subj4") + " - " + rs.getString("mrk4"));
+                    sub5.setText(rs.getString("subj5") + " - " + rs.getString("mrk5"));
+                    lblsemester.setText(rs.getString("semester"));
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();

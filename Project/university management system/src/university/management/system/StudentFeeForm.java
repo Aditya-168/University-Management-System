@@ -62,8 +62,9 @@ public class StudentFeeForm extends JFrame implements ActionListener {
 
         try {
             Conn c = new Conn();
-            String query = "select * from student where rollno='"+CrollNumber.getSelectedItem()+"'";
-            ResultSet rs = c.statement.executeQuery(query);
+            String query = "select * from student where rollno=?";
+                Object[] queryParams = new Object[]{CrollNumber.getSelectedItem()};
+            ResultSet rs = c.query(query, queryParams);
             while(rs.next()) {
                 textName.setText(rs.getString("name"));
                 textfName.setText(rs.getString("fname"));
@@ -76,8 +77,9 @@ public class StudentFeeForm extends JFrame implements ActionListener {
             public void itemStateChanged(ItemEvent ie) {
                 try {
                     Conn c = new Conn();
-                    String query = "select * from student where rollno='"+CrollNumber.getSelectedItem()+"'";
-                    ResultSet rs = c.statement.executeQuery(query);
+                    String query = "select * from student where rollno=?";
+                Object[] queryParams = new Object[]{CrollNumber.getSelectedItem()};
+                    ResultSet rs = c.query(query, queryParams);
                     while(rs.next()) {
                         textName.setText(rs.getString("name"));
                         textfName.setText(rs.getString("fname"));
@@ -93,7 +95,7 @@ public class StudentFeeForm extends JFrame implements ActionListener {
         //Qualification.setFont(new Font("Tahoma",Font.BOLD,16));
         add(Qualification);
 
-        String course[] = {"BTech","BBA","BCA","BSC","MSC","MBA","MCA","MCom","MA","BA"};
+        String course[] = {"B.Tech","BBA","BCA","BSC","MSC","MBA","MCA","MCom","MA","BA"};
         courseBox = new JComboBox(course);
         courseBox.setBounds(200,180,150,20);
         courseBox.setBackground(Color.WHITE);
@@ -159,7 +161,7 @@ public class StudentFeeForm extends JFrame implements ActionListener {
             String semester = (String) semesterBox.getSelectedItem();
             try {
                 Conn c = new Conn();
-                ResultSet rs = c.statement.executeQuery("select * from fee where course = '"+course+"'");
+                ResultSet rs = c.query("select * from fee where course = ?", course);
                 while(rs.next()) {
                     totalAmount.setText(rs.getString(semester));
                 }
@@ -175,8 +177,9 @@ public class StudentFeeForm extends JFrame implements ActionListener {
 
             try {
                 Conn c = new Conn();
-                String Q = "insert into feecollege values('"+rollno+"','"+course+"','"+branch+"','"+semester+"','"+total+"')";
-                c.statement.executeUpdate(Q);
+                String Q = "insert into feecollege values(?,?,?,?,?)";
+                Object[] QParams = new Object[]{rollno, course, branch, semester, total};
+                c.update(Q, QParams);
                 JOptionPane.showMessageDialog(null , "fee Submitted successfully");
             }catch (Exception E){
                 E.printStackTrace();

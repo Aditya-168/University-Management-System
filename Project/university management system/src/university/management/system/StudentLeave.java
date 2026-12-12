@@ -91,10 +91,11 @@ public class StudentLeave extends JFrame implements ActionListener {
             String date = ((JTextField) selDate.getDateEditor().getUiComponent()).getText();
             String time = choTime.getSelectedItem();
 
-            String Q = "insert into studentLeave values('"+rollno+"','"+date+"','"+time+"')";
+            String Q = "insert into studentleave values(?,?,?)";
+                Object[] QParams = new Object[]{rollno, date, time};
             try {
                 Conn c = new Conn();
-                c.statement.executeUpdate(Q);
+                c.update(Q, QParams);
                 JOptionPane.showMessageDialog(null, "Leave Confirmed");
                 setVisible(false);
             }catch (Exception E){
